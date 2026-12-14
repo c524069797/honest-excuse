@@ -1,9 +1,13 @@
 <p align="center">
-  <a href="https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268">
-    <img src="https://img.shields.io/badge/make.fun-bounty-ff4d00?style=flat-square" alt="make.fun bounty">
+  <a href="https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-honest-excuse-edcdb268">
+    <img src="https://make.fun/badge/u-jackxyz72-the-honest-excuse-edcdb268.svg" alt="make.fun · u-jackxyz72-the-honest-excuse-edcdb268">
   </a>
-  <img src="https://img.shields.io/badge/harness-program%2Fv1-4b5563?style=flat-square" alt="program/v1">
-  <img src="https://img.shields.io/badge/license-MIT-2ea44f?style=flat-square" alt="MIT">
+  <a href="https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-honest-excuse-edcdb268">
+    <img src="https://make.fun/badge/u-jackxyz72-the-honest-excuse-edcdb268/c524069797/honest-excuse/rank.svg" alt="rank">
+  </a>
+  <a href="https://make.fun/bounty/u-jackxyz72-the-honest-excuse-edcdb268?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-the-honest-excuse-edcdb268">
+    <img src="https://make.fun/badge/u-jackxyz72-the-honest-excuse-edcdb268/c524069797/honest-excuse/reward.svg" alt="reward">
+  </a>
 </p>
 
 # The Honest Excuse
@@ -22,20 +26,29 @@ week it describes is recognisable.
 
 ## How it runs
 
-`main.py` is a `program/v1` entrypoint: a Python program that writes the line to
-`/output/entry.txt` and exits 0. It reads nothing but its own constant — no
-network, no clock, no environment — so two runs on the same input are byte-identical.
+`engine.py` is the readable source; `main.py` is the same program compressed by the
+official make.fun tool. Both write the constant to `/output/entry.txt`:
 
 ```bash
-python3 main.py    # writes /output/entry.txt (falls back to ./output/entry.txt)
+python3 engine.py
 ```
+
+The contract of `/output/entry.txt`:
+
+- UTF-8 text, one line, exactly the constant above followed by a single trailing newline (`\n`).
+- `/output` is created if it does not exist; if it cannot be written the program falls
+  back to `./output/entry.txt` in the current directory.
+- Exit status is always `0`, even when neither directory is writable — in that case the
+  line is printed to stdout instead of failing.
+- Nothing is read: no input file, no clock, no environment, no network. Two runs
+  therefore produce byte-identical output.
 
 ## Why this line
 
-- **It is an excuse, not a complaint.** The lateness is admitted and the reason is small and true.
-- **The turn is in the wasted day.** The day went on the apology, not on the work — the confession is the joke.
-- **Nothing is invented.** No traffic, no sick pet, no collapsed laptop; just the message he never sent.
-- **One sentence.** It lands without setup it cannot afford and needs no second line.
+- **It is an excuse, not a complaint.** The line starts by conceding the work could have been finished Thursday, so there is nothing to argue with and no one else to blame.
+- **The turn is in the doubled Thursday.** The one day that could have produced the work went into four drafts of the apology instead — the confession is the joke.
+- **Nothing is invented.** The only detail is countable and dull: four versions of a message that was never sent.
+- **One sentence, first person.** No "he", no invented witnesses, no second line needed to land it.
 - **Relatable.** Almost everyone with a job has lost an afternoon to rehearsing bad news.
 
 ## License
